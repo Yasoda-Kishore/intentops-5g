@@ -1,0 +1,28 @@
+id: slice1-registration
+description: Keep UEs registered with an active data session on slice 1
+prometheus_url: http://localhost:9090
+checks:
+  - name: gnb_connected
+    query: gnb
+    op: ">="
+    threshold: 1
+  - name: ues_on_ran
+    query: ran_ue
+    op: ">="
+    threshold: 1
+  - name: registered_subscribers
+    query: fivegs_amffunction_rm_registeredsubnbr
+    op: ">="
+    threshold: 1
+  - name: pdu_sessions_smf
+    query: fivegs_smffunction_sm_sessionnbr
+    op: ">="
+    threshold: 1
+  - name: smf_upf_link
+    query: pfcp_peers_active
+    op: ">="
+    threshold: 1
+  - name: core_nfs_reachable
+    query: min(up{job=~"amf|smf|upf|pcf"})
+    op: "=="
+    threshold: 1
