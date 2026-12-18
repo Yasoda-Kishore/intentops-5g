@@ -12,7 +12,7 @@ reconnect_ran() {            # restart the gNB, then the UE, so they attach agai
 wait_healthy() {             # wait until the intent is OK again; print the time it took
   local start=$(date +%s)
   for i in $(seq 1 24); do
-    if python3 "$ROOT/eval/check_intent.py" >/dev/null 2>&1; then
+    if "$ROOT/.venv/bin/python" "$ROOT/eval/check_intent.py" >/dev/null 2>&1; then
       echo "Healthy again after $(( $(date +%s) - start )) s"; return 0
     fi
     sleep 5

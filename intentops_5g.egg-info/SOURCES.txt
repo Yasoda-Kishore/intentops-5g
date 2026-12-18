@@ -1,0 +1,8 @@
+README.md
+pyproject.toml
+intentops/__init__.py
+intentops_5g.egg-info/PKG-INFO
+intentops_5g.egg-info/SOURCES.txt
+intentops_5g.egg-info/dependency_links.txt
+intentops_5g.egg-info/requires.txt
+intentops_5g.egg-info/top_level.txt
