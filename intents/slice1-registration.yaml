@@ -26,3 +26,7 @@ checks:
     query: min(up{job=~"amf|smf|upf|pcf"})
     op: "=="
     threshold: 1
+  - name: user_plane_traffic
+    query: sum(rate(fivegs_ep_n3_gtp_indatapktn3upf[1m]))
+    op: ">="
+    threshold: 0.5
