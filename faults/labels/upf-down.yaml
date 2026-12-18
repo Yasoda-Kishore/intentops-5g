@@ -1,0 +1,12 @@
+id: upf-down
+description: The UPF network function stops, so user data cannot be forwarded.
+root_cause:
+  component: upf
+  category: nf-down
+correct_action: restart-nf upf, then restart the SMF so the PFCP link and sessions are rebuilt
+observed_symptoms:   # measured 2026-12-18, 1 run, 20 s after injection
+  failing_checks: [smf_upf_link, core_nfs_reachable, user_plane_probe]
+  notes: >
+    Control plane looks healthy. pdu_sessions_smf stays at 1 but is stale;
+    only the PFCP link and the probe show that user data is broken.
+  scripted_reset_s: 7

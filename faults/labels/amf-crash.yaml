@@ -1,0 +1,12 @@
+id: amf-crash
+description: The AMF network function stops (process crash).
+root_cause:
+  component: amf
+  category: nf-down
+correct_action: restart-nf amf, then reconnect the gNB
+observed_symptoms:   # measured 2026-12-18, 1 run, 20 s after injection
+  failing_checks: [gnb_connected, ues_on_ran, registered_subscribers, core_nfs_reachable]
+  notes: >
+    AMF metrics disappear (no data). User plane keeps working (probe 100%):
+    existing sessions survive an AMF crash because the control and user planes are separate.
+  scripted_reset_s: 8

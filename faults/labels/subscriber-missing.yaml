@@ -1,0 +1,22 @@
+id: subscriber-missing
+description: The UE's subscriber record is deleted from the database; the UE re-registers and is rejected.
+root_cause:
+  component: udr
+  category: subscriber-data
+correct_action: re-provision the subscriber
+observed_symptoms:   # measured 2026-12-18, 1 run, 20 s after injection
+  failing_checks: [pdu_sessions_smf, user_plane_probe]
+  notes: >
+
+cat >> docs/findings.md << 'EOF'
+
+## 2026-12-18: First 3 faults (1 run each)
+| Fault | Failing checks | Scripted reset |
+|---|---|---|
+| amf-crash | gnb, ran_ue, registered (no data), NFs reachable | 8 s |
+| upf-down | SMF-UPF link, NFs reachable, user-plane probe | 7 s |
+| subscriber-missing | PDU sessions, user-plane probe | 7 s |
+- AMF crash: existing data sessions survive (probe 100%), control/user plane separation.
+- UPF down: SMF session count stays at 1 (stale).
+- Subscriber missing: all NFs up and two KPIs look normal; the cause is only in the logs.
+- Single runs only: the benchmark will repeat each fault several times.
