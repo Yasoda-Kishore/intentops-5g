@@ -10,4 +10,4 @@
 - My first detection test was invalid: the traffic check was already failing before the fault.
   Lesson: always confirm the system is healthy before injecting a fault.
 - Fix: an active user-plane probe (3 pings from the UE through uesimtun0, % replies).
-  Detection time for a crashed UE: 8 s (1 run)
+  Detection time for a crashed UE: under 1 s on the first check after the fault (1 run). The probe fails at once because the UE container is gone; in the live loop, detection time will mostly depend on how often the monitor checks (planned: every 10 s).
