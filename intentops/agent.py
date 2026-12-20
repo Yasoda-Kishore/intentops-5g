@@ -74,6 +74,7 @@ def run_tool(name: str, raw_args: str) -> str:
 def _create(stats: dict, **kwargs):
     """Call the LLM. Retry only when the provider rejects malformed model output (counted in stats)."""
     for attempt in range(3):
+        stats["requests"] = stats.get("requests", 0) + 1   # every API call counts toward the daily limit
         try:
             response = client().chat.completions.create(temperature=0 if attempt == 0 else 0.4, **kwargs)
         except BadRequestError as error:
