@@ -6,3 +6,6 @@ __pycache__/
 eval/results/raw/
 .ruff_cache/
 .pytest_cache/
+audit/
+.killswitch
+.last_injection
