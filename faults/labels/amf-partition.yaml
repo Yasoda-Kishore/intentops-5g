@@ -1,0 +1,11 @@
+id: amf-partition
+description: The AMF is disconnected from the core network. The container keeps running.
+root_cause:
+  component: amf
+  category: network
+correct_action: reconnect the AMF to the network, restart it, then reconnect the RAN
+split: test   # created after agent v2 was frozen
+observed_symptoms:   # measured 2026-12-20, 1 run, 20 s after injection
+  failing_checks: [gnb_connected, ues_on_ran, registered_subscribers, core_nfs_reachable]
+  notes: Same KPI pattern as amf-crash, but the AMF container is running. Baseline said gnb/network.
+  scripted_reset_s: 20

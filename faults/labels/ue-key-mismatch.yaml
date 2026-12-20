@@ -1,0 +1,11 @@
+id: ue-key-mismatch
+description: The subscriber's operator key is stored as OPc while the UE uses it as OP; authentication fails.
+root_cause:
+  component: udr
+  category: subscriber-data
+correct_action: store the key in the form the UE uses (OP), then reconnect the UE
+split: test
+observed_symptoms:   # measured 2026-12-20, 1 run, 20 s after injection
+  failing_checks: [pdu_sessions_smf, user_plane_probe]
+  notes: Same KPI pattern as subscriber-missing, but the subscriber exists. Baseline said unknown.
+  scripted_reset_s: 20

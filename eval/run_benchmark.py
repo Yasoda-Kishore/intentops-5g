@@ -127,6 +127,10 @@ def main() -> None:
                             "correct": is_correct(labels[fid], d), "summary": d.summary, **stats}
                 except Exception as error:  # noqa: BLE001 - a failed run is recorded, not hidden
                     row |= {"correct": False, "error": str(error)}
+                    if "Error code: 429" in str(error):
+                        print("  LLM rate limit reached: resetting the lab and stopping. Try again later.")
+                        fault("reset", fid)
+                        sys.exit(2)
                 verdict = "OK " if row["correct"] else "BAD"
                 print(f"  {m:<8} {verdict} {row.get('component')}/{row.get('category')}  {row.get('seconds', '-')} s")
                 rows.append(row)

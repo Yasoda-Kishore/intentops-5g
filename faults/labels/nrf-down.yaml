@@ -1,0 +1,11 @@
+id: nrf-down
+description: The NRF (network function registry) stops.
+root_cause:
+  component: nrf
+  category: nf-down
+correct_action: restart-nf nrf
+split: test
+observed_symptoms:   # measured 2026-12-20, 1 run, 20 s after injection
+  failing_checks: []
+  notes: Silent fault. The intent stays OK because running NFs cached each other; it is a latent risk.
+  scripted_reset_s: 15

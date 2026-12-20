@@ -46,3 +46,14 @@ Risk: v2 was designed after seeing these 3 faults, so new unseen faults are need
   measured on new, unseen faults (Week 4). The agent prompt is now frozen for that test.
 - Lesson: stopping the loop (Ctrl+C) in the middle of an incident left the AMF down with nobody
   fixing it. A production loop would run as a restartable service and resume open incidents.
+
+## 2026-12-20: 3 unseen test faults (created after agent v2 was frozen)
+| Fault | Failing checks | Baseline |
+|---|---|---|
+| amf-partition | gnb, ran_ue, registered (no data), NFs reachable | gnb/network (wrong) |
+| ue-key-mismatch | PDU sessions, user-plane probe | unknown (wrong) |
+| nrf-down | none (intent OK) | nrf/nf-down (correct, but no alarm would trigger it) |
+- Two pairs of faults have identical KPI patterns (amf-crash vs amf-partition,
+  subscriber-missing vs ue-key-mismatch); only container state and logs separate them.
+- nrf-down is silent: the user-experience intent does not see it. A "core health" intent is needed.
+- The agent has NOT been run on these faults yet (fair unseen test planned).
