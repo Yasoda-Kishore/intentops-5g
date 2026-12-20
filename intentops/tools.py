@@ -11,6 +11,7 @@ NFS = ("amf", "smf", "upf", "nrf", "ausf", "udm", "udr", "pcf", "nssf", "bsf", "
 _SECRET = re.compile(r"\b[0-9a-fA-F]{32}\b")      # K / OP / OPc style keys
 _ANSI = re.compile(r"\x1b\[[0-9;]*m")
 MAX_LOG_CHARS = 4000
+LOG_WINDOW = "60s"   # only recent lines: older faults leave misleading errors
 
 
 def redact(text: str) -> str:
@@ -42,7 +43,9 @@ def nf_logs(nf: str, lines: int = 30) -> str:
     if nf not in NFS:
         raise ValueError(f"unknown network function: {nf}")
     lines = max(1, min(int(lines), 100))
-    text = _ANSI.sub("", _docker(["logs", "--tail", str(lines), nf]))
+    text = _ANSI.sub("", _docker(["logs", "--since", LOG_WINDOW, "--tail", str(lines), nf]))
+    if not text.strip():
+        return f"(no log lines from {nf} in the last {LOG_WINDOW})"
     text = "\n".join(line[:240] for line in text.splitlines())
     return redact(text)[-MAX_LOG_CHARS:]
 

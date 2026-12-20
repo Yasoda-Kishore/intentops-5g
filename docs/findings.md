@@ -11,3 +11,36 @@
   Lesson: always confirm the system is healthy before injecting a fault.
 - Fix: an active user-plane probe (3 pings from the UE through uesimtun0, % replies).
   Detection time for a crashed UE: under 1 s on the first check after the fault (1 run). The probe fails at once because the UE container is gone; in the live loop, detection time will mostly depend on how often the monitor checks (planned: every 10 s).
+
+## 2026-12-18: First 3 faults (1 run each)
+| Fault | Failing checks | Scripted reset |
+|---|---|---|
+| amf-crash | gnb, ran_ue, registered (no data), NFs reachable | 8 s |
+| upf-down | SMF-UPF link, NFs reachable, user-plane probe | 7 s |
+| subscriber-missing | PDU sessions, user-plane probe | 7 s |
+- AMF crash: existing data sessions survive (probe 100%), control/user plane separation.
+- UPF down: SMF session count stays at 1 (stale).
+- Subscriber missing: all NFs up and two KPIs look normal; the cause is only in the logs.
+- Single runs only: the benchmark will repeat each fault several times.
+
+## 2026-12-20: Benchmark v1 (3 faults x 3 runs)
+| Method | Correct | Wrong | Errors | Avg time |
+|---|---|---|---|---|
+| Rule baseline | 6/9 | 3 | 0 | 0.25 s |
+| Agent v1 (gpt-oss-20b) | 3/9 | 4 | 2 | 6.4 s |
+Why the agent failed: it was never told the category meanings (said "network" for an exited UPF),
+it sometimes skipped the container status, it trusted stale log errors from earlier faults,
+and 2 runs crashed on a model output parsing error.
+Agent v2 changes (general, not fault-specific): category definitions, intent and container status
+always given first, logs limited to the last 60 s, retry on parsing errors, 60 s between runs.
+Risk: v2 was designed after seeing these 3 faults, so new unseen faults are needed for a fair test.
+
+## 2026-12-20: Benchmark v2 (same 3 faults x 3 runs)
+| Method | Correct | Wrong | Errors | Avg time | Avg tokens |
+|---|---|---|---|---|---|
+| Rule baseline | 6/9 | 3 | 0 | 0.28 s | 0 |
+| Agent v1 | 3/9 | 4 | 2 | 6.4 s | 6,677 |
+| Agent v2 | 9/9 | 0 | 0 | 3.75 s | 2,366 |
+- v2 fixed all v1 failure types and used 65% fewer tokens.
+- These are development faults (v2 was designed after seeing them). Generalization must be
+  measured on new, unseen faults (Week 4). The agent prompt is now frozen for that test.
