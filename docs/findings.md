@@ -44,3 +44,5 @@ Risk: v2 was designed after seeing these 3 faults, so new unseen faults are need
 - v2 fixed all v1 failure types and used 65% fewer tokens.
 - These are development faults (v2 was designed after seeing them). Generalization must be
   measured on new, unseen faults (Week 4). The agent prompt is now frozen for that test.
+- Lesson: stopping the loop (Ctrl+C) in the middle of an incident left the AMF down with nobody
+  fixing it. A production loop would run as a restartable service and resume open incidents.

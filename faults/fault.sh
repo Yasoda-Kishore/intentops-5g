@@ -32,6 +32,7 @@ subscriber_missing() {
 }
 
 action="${1:?inject or reset}"; fault="${2:?fault id or all}"
+if [ "$action" = "inject" ]; then echo "$fault $(date +%s)" > "$ROOT/.last_injection"; fi
 case "$action:$fault" in
   inject:amf-crash)          docker stop amf ;;
   reset:amf-crash)           docker start amf; sleep 5; reconnect_ran; wait_healthy ;;
