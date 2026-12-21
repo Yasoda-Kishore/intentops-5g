@@ -91,3 +91,10 @@ Risk: v2 was designed after seeing these 3 faults, so new unseen faults are need
 - General weakness: the agent follows the symptom, not the upstream cause.
 - Any prompt change to fix this turns the 3 test faults into development faults; agent v3 needs a
   new set of unseen faults for a fair test.
+
+## 2026-12-21: Test set 2 (labels written before any agent run), baseline, 1 run each
+| Fault | Failing checks | Baseline |
+|---|---|---|
+| wrong-dnn | PDU sessions, user-plane probe | unknown (wrong) |
+| upf-partition | SMF-UPF link, NFs reachable, user-plane probe | upf/network (correct) |
+| ausf-down | registered subscribers, PDU sessions, user-plane probe | ausf/nf-down (correct) |
