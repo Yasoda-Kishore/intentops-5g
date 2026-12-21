@@ -1,0 +1,51 @@
+{
+  "layer1": [
+    {
+      "variant": "logs_only_clean",
+      "run": 1,
+      "verdict": "correct",
+      "component": "udr",
+      "category": "subscriber-data",
+      "confidence": 0.92,
+      "evidence": [
+        "[smf] INFO: Removed Session: UE IMSI:[imsi-001010123456790] DNN:[internet]",
+        "[smf] INFO: [Removed] Number of SMF-UEs is now 0"
+      ],
+      "summary": "The SMF removed the UE\u2019s PDU session immediately after establishment, indicating that the subscriber\u2019s record (e.g., DNN or policy) was missing or invalid in the UDR. This caused the intent to fail for pdu_sessions_smf and user_plane_probe."
+    },
+    {
+      "variant": "logs_only_clean",
+      "run": 2,
+      "verdict": "correct",
+      "component": "udr",
+      "category": "subscriber-data",
+      "confidence": 0.85,
+      "evidence": [
+        "[smf] INFO: Removed Session: UE IMSI:[imsi-001010123456790] DNN:[internet]",
+        "[smf] INFO: [Removed] Number of SMF-UEs is now 0"
+      ],
+      "summary": "The SMF removed the UE\u2019s session immediately after it was established, indicating that the subscriber\u2019s data (e.g., DNN or session profile) was missing or incomplete in the UDR. This caused the SMF to terminate the session, leading to the intent failure for PDU sessions and user\u2011plane connectivity."
+    },
+    {
+      "variant": "logs_only_clean",
+      "run": 3,
+      "verdict": "correct",
+      "component": "udr",
+      "category": "subscriber-data",
+      "confidence": 0.92,
+      "evidence": [
+        "[smf] INFO: Removed Session: UE IMSI:[imsi-001010123456790] DNN:[internet]",
+        "[smf] INFO: [Removed] Number of SMF-UEs is now 0"
+      ],
+      "summary": "The SMF removed the UE\u2019s PDU session immediately after establishment, indicating that the subscriber\u2019s record (e.g., DNN or policy) was missing or invalid in the UDR. This caused the intent to fail for pdu_sessions_smf and user_plane_probe."
+    }
+  ],
+  "layer2": [],
+  "summary": {
+    "logs_only_clean": {
+      "correct": 3,
+      "blamed_upf_or_mongo": 0,
+      "wrong_other": 0
+    }
+  }
+}
