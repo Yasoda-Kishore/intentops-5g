@@ -39,7 +39,7 @@ def wait_healthy(timeout: int = 90) -> bool:
 
 def fault(action: str, fault_id: str) -> str:
     out = subprocess.run([str(FAULT_SH), action, fault_id], check=False,
-                         capture_output=True, text=True, timeout=180)
+                         capture_output=True, text=True, timeout=400)
     return out.stdout + out.stderr
 
 

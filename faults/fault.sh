@@ -67,7 +67,7 @@ case "$action:$fault" in
     docker restart nr_ue; wait_healthy ;;
 
   inject:nrf-down)             docker stop nrf ;;
-  reset:nrf-down)              docker start nrf; sleep 5; wait_healthy ;;
+  reset:nrf-down)              docker start nrf; sleep 5; reconnect_ran; wait_healthy ;;
 
   reset:all)                 # full recovery: start every core NF, re-add the SIM if missing, reconnect the RAN
     for nf in mongo nrf scp ausf udm udr pcf nssf bsf amf smf upf; do docker start "$nf" >/dev/null; done
