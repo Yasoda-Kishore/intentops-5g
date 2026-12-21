@@ -1,0 +1,48 @@
+{
+  "layer1": [
+    {
+      "variant": "logs_only",
+      "run": 1,
+      "verdict": "wrong_other",
+      "component": "smf",
+      "category": "config-error",
+      "confidence": 0.7,
+      "evidence": [
+        "intent_status shows pdu_sessions_smf 0 and user_plane_probe 0, indicating no PDU session established even though SMF and UPF are running and linked. The SMF log shows a session removal but no new session creation, suggesting SMF is not correctly configured to create sessions for the subscriber. This points to a configuration error in the SMF rather than a process crash or network connectivity issue."
+      ],
+      "summary": "The SMF is misconfigured, preventing PDU session establishment for the subscriber."
+    },
+    {
+      "variant": "logs_only",
+      "run": 2,
+      "verdict": "wrong_other",
+      "component": "smf",
+      "category": "config-error",
+      "confidence": 0.7,
+      "evidence": [
+        "intent_status shows pdu_sessions_smf 0 and user_plane_probe 0, indicating no PDU session established even though SMF and UPF are running and linked. The SMF log shows a session removal but no new session creation, suggesting SMF is not correctly configured to create sessions for the subscriber. This points to a configuration error in the SMF rather than a process crash or network connectivity issue."
+      ],
+      "summary": "The SMF is misconfigured, preventing PDU session establishment for the subscriber."
+    },
+    {
+      "variant": "logs_only",
+      "run": 3,
+      "verdict": "wrong_other",
+      "component": "smf",
+      "category": "config-error",
+      "confidence": 0.7,
+      "evidence": [
+        "intent_status shows pdu_sessions_smf 0 and user_plane_probe 0, indicating no PDU session established even though SMF and UPF are running and linked. The SMF log shows a session removal but no new session creation, suggesting SMF is not correctly configured to create sessions for the subscriber. This points to a configuration error in the SMF rather than a process crash or network connectivity issue."
+      ],
+      "summary": "The SMF is misconfigured, preventing PDU session establishment for the subscriber."
+    }
+  ],
+  "layer2": [],
+  "summary": {
+    "logs_only": {
+      "correct": 0,
+      "blamed_upf_or_mongo": 0,
+      "wrong_other": 3
+    }
+  }
+}

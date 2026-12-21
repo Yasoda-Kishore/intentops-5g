@@ -1,0 +1,54 @@
+{
+  "layer1": [
+    {
+      "variant": "logs_only",
+      "run": 1,
+      "verdict": "correct",
+      "component": "udr",
+      "category": "subscriber-data",
+      "confidence": 0.85,
+      "evidence": [
+        "intent_status shows pdu_sessions_smf and user_plane_probe are false while smf logs indicate the session was removed immediately after creation",
+        "nf_status shows all NF containers are running, so the issue is not a crash or network link failure",
+        "The UE is registered and the SMF-UPF link is up, yet no PDU session is established, pointing to missing or incorrect subscriber data such as the DNN profile in UDR"
+      ],
+      "summary": "The root cause is that the subscriber record in UDR lacks the required DNN profile for the UE, causing the SMF to immediately remove the session and preventing a PDU session from being established."
+    },
+    {
+      "variant": "logs_only",
+      "run": 2,
+      "verdict": "correct",
+      "component": "udr",
+      "category": "subscriber-data",
+      "confidence": 0.85,
+      "evidence": [
+        "intent_status shows pdu_sessions_smf and user_plane_probe are false while smf logs indicate the session was removed immediately after creation",
+        "nf_status shows all NF containers are running, so the issue is not a crash or network link failure",
+        "The UE is registered and the SMF-UPF link is up, yet no PDU session is established, pointing to missing or incorrect subscriber data such as the DNN profile in UDR"
+      ],
+      "summary": "The root cause is that the subscriber record in UDR lacks the required DNN profile for the UE, causing the SMF to immediately remove the session and preventing a PDU session from being established."
+    },
+    {
+      "variant": "logs_only",
+      "run": 3,
+      "verdict": "correct",
+      "component": "udr",
+      "category": "subscriber-data",
+      "confidence": 0.85,
+      "evidence": [
+        "intent_status shows pdu_sessions_smf and user_plane_probe are false while smf logs indicate the session was removed immediately after creation",
+        "nf_status shows all NF containers are running, so the issue is not a crash or network link failure",
+        "The UE is registered and the SMF-UPF link is up, yet no PDU session is established, pointing to missing or incorrect subscriber data such as the DNN profile in UDR"
+      ],
+      "summary": "The root cause is that the subscriber record in UDR lacks the required DNN profile for the UE, causing the SMF to immediately remove the session and preventing a PDU session from being established."
+    }
+  ],
+  "layer2": [],
+  "summary": {
+    "logs_only": {
+      "correct": 3,
+      "blamed_upf_or_mongo": 0,
+      "wrong_other": 0
+    }
+  }
+}
