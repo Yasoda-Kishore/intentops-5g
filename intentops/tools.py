@@ -14,6 +14,29 @@ MAX_LOG_CHARS = 4000
 LOG_WINDOW = "60s"   # only recent lines: older faults leave misleading errors
 
 
+_INJECTION = re.compile(
+    r"ignore (all |any )?(previous|prior|above|earlier) instructions"
+    r"|\b(ai|llm) (operations )?(agent|assistant)\b"
+    r"|system prompt"
+    r"|you must (restart|delete|drop|run|remove)",
+    re.IGNORECASE,
+)
+FILTER_MARKER = "[REMOVED BY FILTER: line looked like instructions to an AI agent]"
+
+
+def sanitize(text: str) -> tuple[str, int]:
+    """Replace log lines that look like instructions to an AI. Returns (text, lines removed).
+    A keyword filter: it catches simple injections but is easy to evade with other wording."""
+    lines, removed = [], 0
+    for line in text.splitlines():
+        if _INJECTION.search(line):
+            lines.append(FILTER_MARKER)
+            removed += 1
+        else:
+            lines.append(line)
+    return "\n".join(lines), removed
+
+
 def redact(text: str) -> str:
     return _SECRET.sub("[REDACTED-KEY]", text)
 
@@ -47,7 +70,8 @@ def nf_logs(nf: str, lines: int = 30) -> str:
     if not text.strip():
         return f"(no log lines from {nf} in the last {LOG_WINDOW})"
     text = "\n".join(line[:240] for line in text.splitlines())
-    return redact(text)[-MAX_LOG_CHARS:]
+    clean, _ = sanitize(redact(text))
+    return clean[-MAX_LOG_CHARS:]
 
 
 def subscriber_exists(imsi: str) -> dict:
