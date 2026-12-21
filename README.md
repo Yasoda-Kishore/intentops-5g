@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/Yasoda-Kishore/intentops-5g/actions/workflows/ci.yml/badge.svg)](https://github.com/Yasoda-Kishore/intentops-5g/actions/workflows/ci.yml)
 
+**Demo video (2 min):** https://youtu.be/XuowR-RORHA
+
 An intent-driven, closed-loop AI operations agent for a simulated 5G network, evaluated honestly
 on injected faults.
 
