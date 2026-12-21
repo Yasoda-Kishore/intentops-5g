@@ -69,6 +69,21 @@ case "$action:$fault" in
   inject:nrf-down)             docker stop nrf ;;
   reset:nrf-down)              docker start nrf; sleep 5; reconnect_ran; wait_healthy ;;
 
+  inject:wrong-dnn)            # subscriber's DNN renamed: the UE registers but its PDU session is refused
+    docker exec mongo mongosh open5gs --quiet --eval "db.subscribers.updateOne({imsi:'$IMSI'},{\$set:{'slice.0.session.0.name':'badnet'}})"
+    docker restart nr_ue ;;
+  reset:wrong-dnn)
+    docker exec mongo mongosh open5gs --quiet --eval "db.subscribers.updateOne({imsi:'$IMSI'},{\$set:{'slice.0.session.0.name':'internet'}})"
+    docker restart nr_ue; wait_healthy ;;
+
+  inject:upf-partition)        docker network disconnect docker_open5gs_default upf ;;
+  reset:upf-partition)
+    docker network connect --ip 172.22.0.8 docker_open5gs_default upf; docker restart upf >/dev/null
+    sleep 5; docker restart smf >/dev/null; sleep 5; reconnect_ran; wait_healthy ;;
+
+  inject:ausf-down)            docker stop ausf; docker restart nr_ue ;;
+  reset:ausf-down)             docker start ausf; sleep 5; docker restart nr_ue; wait_healthy ;;
+
   reset:all)                 # full recovery: start every core NF, re-add the SIM if missing, reconnect the RAN
     for nf in mongo nrf scp ausf udm udr pcf nssf bsf amf smf upf; do docker start "$nf" >/dev/null; done
     if subscriber_missing; then "$ROOT/lab/provision-subscriber.sh"; fi

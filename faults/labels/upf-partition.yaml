@@ -1,0 +1,7 @@
+id: upf-partition
+description: The UPF is disconnected from the core network. The container keeps running.
+root_cause:
+  component: upf
+  category: network
+correct_action: reconnect the UPF to the network, restart the UPF and SMF, then reconnect the RAN
+split: test2

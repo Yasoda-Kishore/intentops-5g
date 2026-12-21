@@ -1,0 +1,7 @@
+id: ausf-down
+description: The AUSF (authentication server) stops and the UE re-registers, so authentication fails.
+root_cause:
+  component: ausf
+  category: nf-down
+correct_action: restart-nf ausf, then reconnect the UE
+split: test2

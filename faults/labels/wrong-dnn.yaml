@@ -1,0 +1,7 @@
+id: wrong-dnn
+description: The subscriber's data network name (DNN) is changed to one the core does not serve; the UE registers but its PDU session is refused.
+root_cause:
+  component: udr
+  category: subscriber-data
+correct_action: restore the subscriber's DNN to "internet", then reconnect the UE
+split: test2   # created after agent v2 was evaluated on test set 1
